@@ -27,7 +27,7 @@ export const LoginPage = () => {
 
     if (!trimmedEmail) {
       errors.email = 'Vui lòng nhập email';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+\$/.test(trimmedEmail)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       errors.email = 'Định dạng email không hợp lệ';
     }
 
