@@ -1,0 +1,43 @@
+.countdown-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--brand-border-soft);
+  background-color: var(--brand-tint);
+  padding: 0.5rem 0.875rem;
+  color: var(--brand-primary);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.countdown-timer--urgent {
+  border-color: var(--status-danger-border);
+  background-color: var(--status-danger-tint);
+  color: var(--status-danger-text);
+  animation: countdown-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.countdown-timer__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.countdown-timer__value {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}

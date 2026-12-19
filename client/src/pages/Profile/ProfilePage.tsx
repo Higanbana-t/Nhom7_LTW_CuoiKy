@@ -1,7 +1,11 @@
+
 import { useState } from 'react';
 import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
 import type { IApiResponse, IUser } from '../../types';
+
+import './ProfilePage.css';
+
 
 export const ProfilePage = () => {
   const { user } = useAuth();
@@ -94,6 +98,7 @@ export const ProfilePage = () => {
   }
 
   return (
+
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -216,6 +221,16 @@ export const ProfilePage = () => {
           </button>
         </form>
       </section>
+
+    <div className="profile-page">
+      <h1 className="profile-page__title">
+        Hồ sơ cá nhân (Placeholder — TV3)
+      </h1>
+      <p className="profile-page__text">
+        TODO (TV3): xem/sửa thông tin cá nhân, đổi mật khẩu qua{' '}
+        <code>PUT /api/auth/profile</code> và <code>PATCH /api/auth/password</code>.
+      </p>
+
     </div>
   );
 };

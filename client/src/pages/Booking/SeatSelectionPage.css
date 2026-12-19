@@ -1,0 +1,226 @@
+.seat-selection-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.seat-selection-page__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.seat-selection-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .seat-selection-layout {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: 1.75rem;
+  }
+}
+
+.seat-selection-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.seat-selection-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 1024px) {
+  .seat-selection-summary {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.seat-selection-summary__movie {
+  display: flex;
+  gap: 0.875rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.seat-selection-summary__poster {
+  width: 4.5rem;
+  height: 6.75rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-line);
+  object-fit: cover;
+  background-color: var(--bg-surface-alt);
+}
+
+.seat-selection-summary__movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.seat-selection-summary__movie-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.seat-selection-summary__meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--border-line);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.seat-selection-summary__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seat-selection-summary__meta-value {
+  font-weight: 600;
+  color: var(--text-ink);
+}
+
+.seat-selection-summary__seats-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--border-line);
+}
+
+.seat-selection-summary__seats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-ink);
+}
+
+.seat-selection-summary__empty-seats {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.seat-selection-summary__seat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.seat-selection-summary__seat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--brand-border-soft);
+  background-color: var(--brand-tint);
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.seat-selection-summary__seat-tag--vip {
+  border-color: var(--brand-accent);
+  background-color: var(--accent-tint);
+  color: var(--text-ink);
+}
+
+.seat-selection-summary__seat-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.seat-selection-summary__seat-remove:hover {
+  opacity: 1;
+}
+
+.seat-selection-summary__total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.seat-selection-summary__total-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.seat-selection-summary__total-value {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.seat-selection-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--status-danger-border);
+  background-color: var(--status-danger-tint);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.seat-selection-error__message {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--status-danger-text);
+}
+
+.seat-selection-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.seat-selection-modal__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6rem;
+  color: var(--text-ink);
+}
+
+.seat-selection-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+}

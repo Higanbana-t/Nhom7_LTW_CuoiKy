@@ -16,6 +16,8 @@ export interface IMovie {
   title: string;
   slug: string;
   description: string;
+  director: string;
+  cast: string[];
   genres: string[];
   duration: number;
   releaseDate: string;

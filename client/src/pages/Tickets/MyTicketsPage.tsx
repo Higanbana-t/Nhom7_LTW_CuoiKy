@@ -1,7 +1,11 @@
+
 import { useEffect, useState } from 'react';
 import axiosClient from '../../api/axiosClient';
 import { QRCodeSVG } from 'qrcode.react';
 import type { IApiResponse, IBooking } from '../../types';
+
+import './MyTicketsPage.css';
+
 
 export const MyTicketsPage = () => {
   const [bookings, setBookings] = useState<IBooking[]>([]);
@@ -84,6 +88,7 @@ export const MyTicketsPage = () => {
   }
 
   return (
+
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Vé của tôi</h1>
@@ -157,6 +162,15 @@ export const MyTicketsPage = () => {
           })}
         </div>
       )}
+
+    <div className="my-tickets-page">
+      <h1 className="my-tickets-page__title">
+        Vé của tôi (Placeholder — TV3)
+      </h1>
+      <p className="my-tickets-page__text">
+        TODO (TV3): Tải danh sách vé từ <code>/api/bookings/my</code>, hiển thị mã QR bằng <code>qrcode.react</code> và xử lý hủy vé trước 2 tiếng.
+      </p>
+
     </div>
   );
 };

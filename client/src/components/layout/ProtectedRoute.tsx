@@ -2,6 +2,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Spinner } from '../common/Spinner';
+import './ProtectedRoute.css';
 
 interface ProtectedRouteProps {
   requireAdmin?: boolean;
@@ -16,7 +17,7 @@ export const ProtectedRoute = ({
 
   if (loading) {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="protected-route__loader">
         <Spinner label="Đang kiểm tra phiên đăng nhập..." />
       </div>
     );

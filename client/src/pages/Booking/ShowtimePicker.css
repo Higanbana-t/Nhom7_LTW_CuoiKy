@@ -1,0 +1,206 @@
+.showtime-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.showtime-picker__dates {
+  display: flex;
+  gap: 0.625rem;
+  overflow-x: auto;
+  padding-bottom: 0.375rem;
+  scrollbar-width: thin;
+}
+
+.showtime-picker__date-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 5.25rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface-alt);
+  padding: 0.625rem 0.75rem;
+  color: var(--text-ink);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.showtime-picker__date-btn:hover {
+  border-color: var(--brand-border-soft);
+  background-color: var(--brand-tint);
+}
+
+.showtime-picker__date-btn--active {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary);
+  color: var(--text-on-brand);
+  box-shadow: var(--shadow-sm);
+}
+
+.showtime-picker__date-btn--active:hover {
+  border-color: var(--brand-hover);
+  background-color: var(--brand-hover);
+}
+
+.showtime-picker__date-weekday {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.showtime-picker__date-day {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.showtime-picker__date-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+}
+
+.showtime-picker__date-btn--active .showtime-picker__date-dot {
+  background-color: var(--text-on-brand);
+}
+
+.showtime-picker__date-dot--empty {
+  background-color: transparent;
+}
+
+.showtime-picker__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--border-line);
+  background-color: var(--bg-surface-alt);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.showtime-picker__empty-text {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.showtime-picker__rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.showtime-picker__room-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface-alt);
+  padding: 1.125rem;
+}
+
+.showtime-picker__room-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.showtime-picker__room-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.showtime-picker__room-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.showtime-picker__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.showtime-picker__slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+  padding: 0.75rem 0.625rem;
+  color: var(--text-ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.showtime-picker__slot-btn:hover:not(:disabled) {
+  border-color: var(--brand-primary);
+  background-color: var(--brand-tint);
+  transform: translateY(-1px);
+}
+
+.showtime-picker__slot-btn--cutoff {
+  border-color: var(--brand-accent);
+  background-color: var(--accent-tint);
+}
+
+.showtime-picker__slot-btn--cutoff:hover:not(:disabled) {
+  border-color: var(--brand-accent);
+  background-color: var(--accent-tint);
+}
+
+.showtime-picker__slot-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background-color: var(--bg-surface);
+  box-shadow: none;
+}
+
+.showtime-picker__slot-time {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.375rem;
+}
+
+.showtime-picker__slot-status {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.showtime-picker__slot-btn--cutoff .showtime-picker__slot-status {
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.showtime-picker__slot-btn:disabled .showtime-picker__slot-status {
+  color: var(--status-danger-text);
+  font-weight: 600;
+}

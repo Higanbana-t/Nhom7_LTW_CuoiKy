@@ -19,6 +19,22 @@ const movieSchema = new mongoose.Schema(
       required: [true, 'Vui lòng nhập mô tả phim'],
       trim: true,
     },
+    director: {
+      type: String,
+      required: [true, 'Vui lòng nhập tên đạo diễn'],
+      trim: true,
+    },
+    cast: {
+      type: [{ type: String, trim: true }],
+      required: [true, 'Vui lòng nhập danh sách diễn viên'],
+      validate: {
+        validator: (arr) =>
+          Array.isArray(arr) &&
+          arr.length > 0 &&
+          arr.every((actor) => typeof actor === 'string' && actor.trim().length > 0),
+        message: 'Vui lòng nhập ít nhất một diễn viên hợp lệ',
+      },
+    },
     genres: {
       type: [String],
       default: [],

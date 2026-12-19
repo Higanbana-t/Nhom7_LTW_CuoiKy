@@ -1,0 +1,6 @@
+.protected-route__loader {
+  display: flex;
+  min-height: 50vh;
+  align-items: center;
+  justify-content: center;
+}
