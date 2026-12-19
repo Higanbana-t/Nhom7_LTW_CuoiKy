@@ -163,13 +163,7 @@ export const MyTicketsPage = () => {
         </div>
       )}
 
-    <div className="my-tickets-page">
-      <h1 className="my-tickets-page__title">
-        Vé của tôi (Placeholder — TV3)
-      </h1>
-      <p className="my-tickets-page__text">
-        TODO (TV3): Tải danh sách vé từ <code>/api/bookings/my</code>, hiển thị mã QR bằng <code>qrcode.react</code> và xử lý hủy vé trước 2 tiếng.
-      </p>
+
 
     </div>
   );
