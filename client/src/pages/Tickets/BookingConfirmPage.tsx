@@ -90,7 +90,7 @@ const mapCouponErrorMessage = (error: NormalizedApiError): string => {
     return 'Hệ thống đang gặp sự cố khi kiểm tra mã giảm giá. Vui lòng thử lại sau.';
   }
   if (!error.status && isTimeoutError(error)) {
-    return 'Kiểm tra mã giảm giá vượt quá thời gian chờ (15 giây). Vui lòng thử lại.';
+    return 'Kiểm tra mã giảm giá vượt quá thời gian chờ (60 giây). Vui lòng thử lại.';
   }
   if (!error.status) {
     return 'Không thể kết nối đến máy chủ để kiểm tra mã giảm giá. Vui lòng kiểm tra mạng.';
@@ -136,7 +136,7 @@ const mapBookingError = (error: NormalizedApiError): BookingErrorState => {
     return {
       type: 'timeout',
       message:
-        'Yêu cầu đặt vé vượt quá thời gian chờ (15 giây). Vui lòng kiểm tra lại mục "Vé của tôi" hoặc thử kết nối lại.',
+        'Yêu cầu đặt vé vượt quá thời gian chờ (60 giây). Vui lòng kiểm tra lại mục "Vé của tôi" hoặc thử kết nối lại.',
     };
   }
 
