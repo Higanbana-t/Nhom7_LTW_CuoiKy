@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import axiosClient, { type NormalizedApiError } from "../../api/axiosClient";
+import { Modal } from "../../components/common/Modal";
 import type { IApiResponse, ICoupon } from "../../types";
 
 interface CouponFormState {
@@ -22,7 +23,12 @@ const toDateInputValue = (iso?: string): string => {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
 };
 
 const formatVnd = (value: number): string =>
@@ -45,6 +51,7 @@ export const ManageCouponsPage = () => {
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<CouponFormState>(EMPTY_FORM);
+  const [confirmDeleteCoupon, setConfirmDeleteCoupon] = useState<ICoupon | null>(null);
 
   const fetchCoupons = useCallback(async () => {
     setLoading(true);
@@ -158,19 +165,22 @@ export const ManageCouponsPage = () => {
     }
   };
 
-  const handleDelete = async (coupon: ICoupon) => {
-    if (!coupon._id) return;
+  const handleConfirmDelete = async () => {
+    if (!confirmDeleteCoupon?._id) return;
+    const target = confirmDeleteCoupon;
     setError("");
     setNotice("");
-    setBusyId(coupon._id);
+    setBusyId(target._id!);
     try {
-      await axiosClient.delete<IApiResponse<null>>(`/coupons/${coupon._id}`);
-      if (editingId === coupon._id) resetForm();
-      setNotice(`Đã xóa mã ${coupon.code}.`);
+      await axiosClient.delete<IApiResponse<null>>(`/coupons/${target._id}`);
+      if (editingId === target._id) resetForm();
+      setNotice(`Đã xóa mã ${target.code}.`);
+      setConfirmDeleteCoupon(null);
       await fetchCoupons();
     } catch (err: unknown) {
       const apiErr = err as NormalizedApiError;
       setError(apiErr?.message || "Xóa mã giảm giá thất bại.");
+      setConfirmDeleteCoupon(null);
     } finally {
       setBusyId(null);
     }
@@ -392,7 +402,7 @@ export const ManageCouponsPage = () => {
                         <button
                           type="button"
                           disabled={isBusy}
-                          onClick={() => void handleDelete(coupon)}
+                          onClick={() => setConfirmDeleteCoupon(coupon)}
                           className="rounded-lg bg-brand px-2.5 py-1 text-xs font-medium text-white hover:bg-brand-hover disabled:opacity-50"
                         >
                           Xóa
@@ -406,6 +416,39 @@ export const ManageCouponsPage = () => {
           </tbody>
         </table>
       </div>
+
+      <Modal
+        isOpen={Boolean(confirmDeleteCoupon)}
+        onClose={() => {
+          if (!busyId) setConfirmDeleteCoupon(null);
+        }}
+        title="Xác nhận xóa mã giảm giá"
+      >
+        <div className="space-y-4">
+          <p className="text-sm text-ink">
+            Bạn có chắc chắn muốn xóa mã giảm giá{" "}
+            <strong className="font-bold">{confirmDeleteCoupon?.code}</strong>?
+          </p>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              disabled={Boolean(busyId)}
+              onClick={() => setConfirmDeleteCoupon(null)}
+              className="rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-medium text-ink transition hover:opacity-85 disabled:opacity-50"
+            >
+              Hủy
+            </button>
+            <button
+              type="button"
+              disabled={Boolean(busyId)}
+              onClick={() => void handleConfirmDelete()}
+              className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover disabled:opacity-50"
+            >
+              {busyId ? "Đang xóa..." : "Xác nhận xóa"}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 };

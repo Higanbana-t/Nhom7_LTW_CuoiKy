@@ -6,6 +6,32 @@ const normalizeCode = (code) =>
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+const parseCouponExpiresAt = (rawValue) => {
+  if (rawValue === null || rawValue === undefined || rawValue === "") {
+    return new Date("invalid");
+  }
+  if (typeof rawValue === "string" && DATE_ONLY_REGEX.test(rawValue.trim())) {
+    const trimmed = rawValue.trim();
+    const [year, month, day] = trimmed.split("-").map(Number);
+    const parsed = new Date(`${trimmed}T23:59:59.999+07:00`);
+    if (Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+    const vnDate = new Date(parsed.getTime() + 7 * 60 * 60 * 1000);
+    if (
+      vnDate.getUTCFullYear() !== year ||
+      vnDate.getUTCMonth() + 1 !== month ||
+      vnDate.getUTCDate() !== day
+    ) {
+      return new Date("invalid");
+    }
+    return parsed;
+  }
+  return new Date(rawValue);
+};
+
 export const getCoupons = async (_req, res, next) => {
   try {
     const coupons = await Coupon.find().sort({ createdAt: -1 });
@@ -23,7 +49,7 @@ export const createCoupon = async (req, res, next) => {
     const code = normalizeCode(req.body?.code);
     const discountPercent = Number(req.body?.discountPercent);
     const maxDiscount = Number(req.body?.maxDiscount);
-    const expiresAt = new Date(req.body?.expiresAt);
+    const expiresAt = parseCouponExpiresAt(req.body?.expiresAt);
     const isActive =
       req.body?.isActive === undefined ? true : Boolean(req.body.isActive);
 
@@ -147,7 +173,7 @@ export const updateCoupon = async (req, res, next) => {
     }
 
     if (req.body?.expiresAt !== undefined) {
-      const expiresAt = new Date(req.body.expiresAt);
+      const expiresAt = parseCouponExpiresAt(req.body.expiresAt);
       if (Number.isNaN(expiresAt.getTime())) {
         return res.status(400).json({
           success: false,

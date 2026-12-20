@@ -301,18 +301,33 @@ const seedData = async () => {
     ];
 
     const showtimeDocs = [];
+    const now = new Date();
+    const roundUpFiveMinutes = (ms) => new Date(Math.ceil(ms / 300_000) * 300_000);
     let movieCounter = 0;
 
     for (let dayOffset = 0; dayOffset < 3; dayOffset += 1) {
       for (let roomIndex = 0; roomIndex < rooms.length; roomIndex += 1) {
         const room = rooms[roomIndex];
         const slots = roomTimeSlots[roomIndex];
+        let previousEndTime = null;
 
         for (let slotIndex = 0; slotIndex < slots.length; slotIndex += 1) {
           const movie = nowShowingMovies[movieCounter % nowShowingMovies.length];
           const { hour, minute } = slots[slotIndex];
-          const startTime = buildFutureDate(dayOffset, hour, minute);
-          const endTime = new Date(startTime.getTime() + movie.duration * 60 * 1000);
+          let startTime = buildFutureDate(dayOffset, hour, minute);
+
+          if (dayOffset === 0) {
+            const minLeadMs = now.getTime() + (45 + roomIndex * 15) * 60_000;
+            const minSlotStart = previousEndTime
+              ? roundUpFiveMinutes(Math.max(minLeadMs, previousEndTime.getTime() + 15 * 60_000))
+              : roundUpFiveMinutes(minLeadMs);
+            if (startTime < minSlotStart) {
+              startTime = minSlotStart;
+            }
+          }
+
+          const endTime = new Date(startTime.getTime() + (movie.duration + 15) * 60 * 1000);
+          previousEndTime = endTime;
           const bookedSeats =
             dayOffset === 1 && roomIndex === 0 && slotIndex === 0
               ? ['C4', 'C5', 'E5']

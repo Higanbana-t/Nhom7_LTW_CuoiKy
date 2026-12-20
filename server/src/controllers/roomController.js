@@ -44,8 +44,40 @@ export const updateRoom = async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: 'ID phòng không hợp lệ' });
     const parsed = roomSchema.safeParse(req.body);
     if (!parsed.success) return validationError(res, parsed.error);
+    const existingRoom = await Room.findById(req.params.id);
+    if (!existingRoom) return res.status(404).json({ success: false, message: 'Không tìm thấy phòng chiếu' });
+
+    if (parsed.data.rows < existingRoom.rows || parsed.data.cols < existingRoom.cols) {
+      const futureBookedShowtimes = await Showtime.find({
+        roomId: existingRoom._id,
+        startTime: { $gte: new Date() },
+        'bookedSeats.0': { $exists: true },
+      }).select('bookedSeats');
+
+      if (futureBookedShowtimes.length > 0) {
+        const hasOutOfBoundsSeat = futureBookedShowtimes.some((st) =>
+          st.bookedSeats.some((code) => {
+            const match = String(code).match(/^([A-Z]+)(\d+)$/);
+            if (!match) return true;
+            const rowNum = [...match[1]].reduce((sum, ch) => sum * 26 + ch.charCodeAt(0) - 64, 0);
+            const colNum = Number(match[2]);
+            return rowNum > parsed.data.rows || colNum > parsed.data.cols;
+          })
+        );
+        if (hasOutOfBoundsSeat) {
+          return res.status(409).json({
+            success: false,
+            message: 'Không thể thu nhỏ kích thước phòng vì có suất chiếu sắp tới đã đặt ghế nằm ngoài kích thước mới',
+          });
+        }
+        return res.status(409).json({
+          success: false,
+          message: 'Không thể thu nhỏ kích thước phòng vì có suất chiếu sắp tới đã có khách đặt ghế',
+        });
+      }
+    }
+
     const room = await Room.findByIdAndUpdate(req.params.id, parsed.data, { new: true, runValidators: true });
-    if (!room) return res.status(404).json({ success: false, message: 'Không tìm thấy phòng chiếu' });
     return res.json({ success: true, message: 'Cập nhật phòng chiếu thành công', data: room });
   } catch (error) { return next(error); }
 };

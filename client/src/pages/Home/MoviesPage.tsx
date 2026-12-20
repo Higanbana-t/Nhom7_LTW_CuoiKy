@@ -27,11 +27,16 @@ const GENRE_OPTIONS = [
   'Hành động',
   'Phiêu lưu',
   'Khoa học viễn tưởng',
-  'Tâm lý',
-  'Hài',
-  'Kinh dị',
   'Hoạt hình',
-  'Tình cảm',
+  'Hài hước',
+  'Gia đình',
+  'Chính kịch',
+  'Siêu anh hùng',
+  'Kỳ ảo',
+  'Âm nhạc',
+  'Tiểu sử',
+  'Lịch sử',
+  'Quái vật',
 ];
 
 export const MoviesPage = () => {
