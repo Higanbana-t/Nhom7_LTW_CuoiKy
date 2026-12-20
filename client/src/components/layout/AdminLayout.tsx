@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -10,6 +11,8 @@ import {
   Moon,
   Sun,
   Tag,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -22,38 +25,41 @@ const sidebarLinkClass = ({ isActive }: { isActive: boolean }) =>
 export const AdminLayout = () => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const [drawerOpen, setDrawerOpen] = useState(false); // State to manage the sidebar drawer visibility
 
   return (
     <div className="admin-layout">
-      <aside className="admin-layout__sidebar">
+      {drawerOpen && <button type="button" aria-label="Đóng menu" onClick={() => setDrawerOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 19, border: 0, background: 'rgba(0,0,0,.45)' }} />}
+      <aside className="admin-layout__sidebar" style={drawerOpen ? { position: 'fixed', zIndex: 20, inset: '0 auto 0 0', boxShadow: '0 0 30px #0004' } : undefined}>
         <div className="admin-layout__sidebar-header">
           <Link to="/admin" className="admin-layout__brand">
             Mini Cinema Admin
           </Link>
+          <button type="button" aria-label="Đóng menu" onClick={() => setDrawerOpen(false)} style={{ display: 'none', border: 0, background: 'transparent', color: 'inherit' }} className="admin-layout__mobile-close"><X /></button>
         </div>
 
         <nav aria-label="Menu quản trị" className="admin-layout__nav">
-          <NavLink to="/admin" end className={sidebarLinkClass}>
+          <NavLink to="/admin" end onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <LayoutDashboard className="admin-layout__nav-icon" />
             Tổng quan
           </NavLink>
-          <NavLink to="/admin/movies" className={sidebarLinkClass}>
+          <NavLink to="/admin/movies" onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <Film className="admin-layout__nav-icon" />
             Phim
           </NavLink>
-          <NavLink to="/admin/rooms" className={sidebarLinkClass}>
+          <NavLink to="/admin/rooms" onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <DoorOpen className="admin-layout__nav-icon" />
             Phòng chiếu
           </NavLink>
-          <NavLink to="/admin/showtimes" className={sidebarLinkClass}>
+          <NavLink to="/admin/showtimes" onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <CalendarClock className="admin-layout__nav-icon" />
             Suất chiếu
           </NavLink>
-          <NavLink to="/admin/coupons" className={sidebarLinkClass}>
+          <NavLink to="/admin/coupons" onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <Tag className="admin-layout__nav-icon" />
             Mã giảm giá
           </NavLink>
-          <NavLink to="/admin/bookings" className={sidebarLinkClass}>
+          <NavLink to="/admin/bookings" onClick={() => setDrawerOpen(false)} className={sidebarLinkClass}>
             <ClipboardList className="admin-layout__nav-icon" />
             Đơn đặt vé
           </NavLink>
@@ -69,6 +75,7 @@ export const AdminLayout = () => {
 
       <div className="admin-layout__content">
         <header className="admin-layout__header">
+          <button type="button" aria-label="Mở menu" onClick={() => setDrawerOpen(true)} className="admin-layout__mobile-menu" style={{ display: 'none', border: 0, background: 'transparent', color: 'inherit' }}><Menu /></button>
           <p className="admin-layout__greeting">
             Xin chào quản trị viên,{' '}
             <strong className="admin-layout__user-name">{user?.name}</strong>
