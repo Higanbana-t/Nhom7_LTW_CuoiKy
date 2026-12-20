@@ -1,0 +1,259 @@
+.movies-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.movies-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.movies-page__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-ink);
+}
+
+.movies-page__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+}
+
+.movies-page__count {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+}
+
+.movies-page__count-value {
+  color: var(--text-ink);
+}
+
+.movies-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.movies-page__filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.movies-page__input-wrap {
+  position: relative;
+}
+
+.movies-page__input-icon {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: var(--text-muted);
+}
+
+.movies-page__input-icon--search {
+  left: 0.875rem;
+}
+
+.movies-page__input-icon--date {
+  left: 0.75rem;
+}
+
+.movies-page__input,
+.movies-page__select {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface-alt);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-ink);
+  transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.movies-page__input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.movies-page__input:focus,
+.movies-page__select:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-ring);
+}
+
+.movies-page__input--search {
+  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+}
+
+.movies-page__select {
+  padding: 0.5rem 0.75rem;
+}
+
+.movies-page__input--date {
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+}
+
+.movies-page__reset-btn {
+  width: 100%;
+}
+
+.movies-page__btn-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.movies-page__genres-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border-line);
+  padding-top: 0.75rem;
+}
+
+.movies-page__genres-label {
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.movies-page__genre-chip {
+  border-radius: 9999px;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface-alt);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.movies-page__genre-chip:hover:not(.movies-page__genre-chip--active) {
+  color: var(--text-ink);
+}
+
+.movies-page__genre-chip--active {
+  border-color: transparent;
+  background-color: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+
+.movies-page__error {
+  border-radius: 0.75rem;
+  border: 1px solid var(--status-danger-border);
+  background-color: var(--status-danger-tint);
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--status-danger-text);
+}
+
+.movies-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-surface);
+  padding: 3rem;
+  text-align: center;
+}
+
+.movies-page__empty-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--text-muted);
+}
+
+.movies-page__empty-title {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--text-ink);
+}
+
+.movies-page__empty-desc {
+  margin: 0.25rem 0 0;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+}
+
+.movies-page__empty-btn {
+  margin-top: 1rem;
+}
+
+.movies-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .movies-page__title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .movies-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .movies-page__filter-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .movies-page__search-col {
+    grid-column: span 5 / span 5;
+  }
+
+  .movies-page__status-col {
+    grid-column: span 3 / span 3;
+  }
+
+  .movies-page__date-col {
+    grid-column: span 2 / span 2;
+  }
+
+  .movies-page__reset-col {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .movies-page__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,21 @@
+.manage-coupons-page {
+  border-radius: 1rem;
+  border: 1px dashed var(--border-line);
+  background-color: var(--bg-surface);
+  padding: 2rem;
+}
+
+.manage-coupons-page__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.manage-coupons-page__text {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-muted);
+}

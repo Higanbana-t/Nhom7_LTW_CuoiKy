@@ -1,12 +1,22 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
 import type { IApiResponse, IUser } from '../../types';
 
+import './ProfilePage.css';
+
+
 export const ProfilePage = () => {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
 
   const [name, setName] = useState(user?.name || '');
+
+  useEffect(() => {
+    if (user?.name) {
+      setName(user.name);
+    }
+  }, [user?.name]);
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -34,10 +44,8 @@ export const ProfilePage = () => {
         { name: name.trim() }
       );
 
+      updateUser(res.data.data);
       setMessage(res.data.message || 'Cập nhật hồ sơ thành công.');
-
-      // Cập nhật thông tin người dùng trong AuthContext
-      window.location.reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Không thể cập nhật hồ sơ.');
     } finally {
@@ -87,13 +95,14 @@ export const ProfilePage = () => {
 
   if (!user) {
     return (
-      <div className="rounded-xl bg-amber-50 p-6 text-amber-800">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300">
         Không tìm thấy thông tin tài khoản. Vui lòng đăng nhập lại.
       </div>
     );
   }
 
   return (
+
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -106,10 +115,10 @@ export const ProfilePage = () => {
 
       {(message || error) && (
         <div
-          className={`rounded-xl p-4 text-sm ${
+          className={`rounded-xl border p-4 text-sm ${
             error
-              ? 'bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300'
-              : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300'
+              ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300'
           }`}
         >
           {error || message}
@@ -144,7 +153,7 @@ export const ProfilePage = () => {
               type="email"
               value={user.email}
               disabled
-              className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-slate-500 dark:border-slate-700 dark:bg-slate-800"
+              className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
             />
             <p className="mt-1 text-xs text-slate-400">
               Email không thể thay đổi.
@@ -176,7 +185,7 @@ export const ProfilePage = () => {
               type="password"
               value={oldPassword}
               onChange={(e) => setOldPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
               placeholder="Nhập mật khẩu hiện tại"
             />
           </div>
@@ -189,7 +198,7 @@ export const ProfilePage = () => {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
               placeholder="Ít nhất 6 ký tự"
             />
           </div>
@@ -202,7 +211,7 @@ export const ProfilePage = () => {
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-rose-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
               placeholder="Nhập lại mật khẩu mới"
             />
           </div>
@@ -216,6 +225,9 @@ export const ProfilePage = () => {
           </button>
         </form>
       </section>
+
+
+
     </div>
   );
 };

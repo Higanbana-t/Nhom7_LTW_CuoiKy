@@ -1,0 +1,34 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.badge--default {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-muted);
+}
+
+.badge--success {
+  background-color: var(--status-success-tint);
+  color: var(--status-success-text);
+}
+
+.badge--warning {
+  background-color: var(--accent-tint);
+  color: var(--brand-accent);
+}
+
+.badge--danger {
+  background-color: var(--brand-tint);
+  color: var(--brand-primary);
+}
+
+.badge--info {
+  background-color: var(--status-info-tint);
+  color: var(--status-info-text);
+}

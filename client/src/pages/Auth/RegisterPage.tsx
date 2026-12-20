@@ -1,25 +1,177 @@
-import { Link } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Film, UserPlus } from 'lucide-react';
+import { Button } from '../../components/common/Button';
+import { Input } from '../../components/common/Input';
+import { useAuth } from '../../context/AuthContext';
+import './RegisterPage.css';
+
+interface RegisterFieldErrors {
+  name?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+}
 
 export const RegisterPage = () => {
-  // TODO (TV1):
-  // 1. Tạo form đăng ký (name, email, password, confirmPassword) bằng component Input & Button
-  // 2. Validate mật khẩu khớp và độ dài tối thiểu
-  // 3. Gọi hàm register({ name, email, password }) từ useAuth() và điều hướng về '/'
+  const navigate = useNavigate();
+  const { register } = useAuth();
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const validate = (): boolean => {
+    const errors: RegisterFieldErrors = {};
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      errors.name = 'Vui lòng nhập họ và tên';
+    } else if (trimmedName.length < 2) {
+      errors.name = 'Họ và tên phải có ít nhất 2 ký tự';
+    }
+
+    if (!trimmedEmail) {
+      errors.email = 'Vui lòng nhập email';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = 'Định dạng email không hợp lệ';
+    }
+
+    if (!password) {
+      errors.password = 'Vui lòng nhập mật khẩu';
+    } else if (password.length < 6) {
+      errors.password = 'Mật khẩu phải có ít nhất 6 ký tự';
+    }
+
+    if (!confirmPassword) {
+      errors.confirmPassword = 'Vui lòng xác nhận lại mật khẩu';
+    } else if (confirmPassword !== password) {
+      errors.confirmPassword = 'Mật khẩu xác nhận không khớp';
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setServerError(null);
+
+    if (!validate()) {
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await register({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      });
+      navigate('/');
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Đăng ký tài khoản thất bại');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-dashed border-slate-300 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-        Đăng ký tài khoản (Placeholder — TV1)
-      </h1>
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-        TODO (TV1): Xây dựng form đăng ký, validate đầu vào và gọi <code>register()</code> từ <code>AuthContext</code>.
+    <div className="register-page">
+      <div className="register-page__brand">
+        <Film className="register-page__brand-icon" />
+        <span className="register-page__brand-text">Mini Cinema</span>
+      </div>
+
+      <h1 className="register-page__title">Tạo tài khoản mới</h1>
+      <p className="register-page__subtitle">
+        Đăng ký thành viên để đặt ghế trực tuyến và nhận ưu đãi vé xem phim.
       </p>
-      <Link
-        to="/login"
-        className="mt-4 inline-block text-sm font-medium text-rose-600 hover:underline dark:text-rose-400"
-      >
-        Quay lại trang đăng nhập
-      </Link>
+
+      <form onSubmit={handleSubmit} noValidate className="register-page__form">
+        <Input
+          label="Họ và tên"
+          type="text"
+          autoComplete="name"
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (fieldErrors.name) {
+              setFieldErrors((prev) => ({ ...prev, name: undefined }));
+            }
+          }}
+          error={fieldErrors.name}
+          placeholder="Nguyễn Văn A"
+        />
+
+        <Input
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (fieldErrors.email) {
+              setFieldErrors((prev) => ({ ...prev, email: undefined }));
+            }
+          }}
+          error={fieldErrors.email}
+          placeholder="nguyenvana@gmail.com"
+        />
+
+        <Input
+          label="Mật khẩu"
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (fieldErrors.password) {
+              setFieldErrors((prev) => ({ ...prev, password: undefined }));
+            }
+          }}
+          error={fieldErrors.password}
+          placeholder="Tối thiểu 6 ký tự"
+        />
+
+        <Input
+          label="Xác nhận mật khẩu"
+          type="password"
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+            if (fieldErrors.confirmPassword) {
+              setFieldErrors((prev) => ({ ...prev, confirmPassword: undefined }));
+            }
+          }}
+          error={fieldErrors.confirmPassword}
+          placeholder="Nhập lại mật khẩu"
+        />
+
+        {serverError && (
+          <p role="alert" className="register-page__error">
+            {serverError}
+          </p>
+        )}
+
+        <Button type="submit" isLoading={submitting} className="register-page__submit-btn">
+          <UserPlus className="register-page__submit-icon" />
+          Đăng ký tài khoản
+        </Button>
+      </form>
+
+      <p className="register-page__footer">
+        Đã có tài khoản?{' '}
+        <Link to="/login" className="register-page__login-link">
+          Đăng nhập
+        </Link>
+      </p>
     </div>
   );
 };

@@ -1,33 +1,50 @@
+import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Film, LogOut, Moon, ShieldCheck, Sun, Ticket, User } from 'lucide-react';
+import {
+  Film,
+  LogOut,
+  Menu,
+  Moon,
+  ShieldCheck,
+  Sun,
+  Ticket,
+  User,
+  X,
+} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { Button } from '../common/Button';
+import './MainLayout.css';
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-    isActive
-      ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400'
-      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-  }`;
+  `main-layout__nav-link ${isActive ? 'main-layout__nav-link--active' : ''}`.trim();
+
+const mobileNavLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `main-layout__mobile-link ${isActive ? 'main-layout__mobile-link--active' : ''}`.trim();
 
 export const MainLayout = () => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  const handleLogout = () => {
+    closeMobileMenu();
+    logout();
+  };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link
-            to="/"
-            className="flex items-center gap-2 text-lg font-bold tracking-tight text-rose-600 dark:text-rose-400"
-          >
-            <Film className="h-6 w-6" />
+    <div className="main-layout">
+      <header className="main-layout__header">
+        <div className="main-layout__header-inner">
+          <Link to="/" onClick={closeMobileMenu} className="main-layout__brand">
+            <Film className="main-layout__brand-icon" />
             <span>Mini Cinema</span>
           </Link>
 
-          <nav aria-label="Điều hướng chính" className="flex items-center gap-1 sm:gap-2">
+          {/* Menu Desktop */}
+          <nav aria-label="Điều hướng chính" className="main-layout__nav">
             <NavLink to="/" end className={navLinkClass}>
               Trang chủ
             </NavLink>
@@ -37,14 +54,14 @@ export const MainLayout = () => {
             {user && (
               <>
                 <NavLink to="/my-tickets" className={navLinkClass}>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Ticket className="h-4 w-4" />
+                  <span className="main-layout__nav-link-content">
+                    <Ticket className="main-layout__nav-icon" />
                     Vé của tôi
                   </span>
                 </NavLink>
                 <NavLink to="/profile" className={navLinkClass}>
-                  <span className="inline-flex items-center gap-1.5">
-                    <User className="h-4 w-4" />
+                  <span className="main-layout__nav-link-content">
+                    <User className="main-layout__nav-icon" />
                     Hồ sơ
                   </span>
                 </NavLink>
@@ -52,64 +69,137 @@ export const MainLayout = () => {
             )}
             {user?.role === 'admin' && (
               <NavLink to="/admin" className={navLinkClass}>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4" />
+                <span className="main-layout__nav-link-content">
+                  <ShieldCheck className="main-layout__nav-icon" />
                   Quản trị
                 </span>
               </NavLink>
             )}
           </nav>
 
-          <div className="flex items-center gap-2">
+          {/* Nút chức năng bên phải */}
+          <div className="main-layout__actions">
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="main-layout__theme-btn"
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
+                <Sun className="main-layout__theme-icon main-layout__theme-icon--sun" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <Moon className="main-layout__theme-icon" />
               )}
             </button>
 
             {user ? (
-              <div className="flex items-center gap-2">
-                <span className="hidden items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 sm:inline-flex dark:bg-slate-800 dark:text-slate-200">
-                  <User className="h-4 w-4" />
+              <div className="main-layout__user-actions">
+                <Link to="/profile" className="main-layout__user-pill">
+                  <User className="main-layout__nav-icon" />
                   {user.name}
-                </span>
-                <Button variant="outline" size="sm" onClick={logout}>
-                  <LogOut className="h-4 w-4" />
-                  <span className="hidden sm:inline">Đăng xuất</span>
+                </Link>
+                <Button variant="outline" size="sm" onClick={handleLogout}>
+                  <LogOut className="main-layout__nav-icon" />
+                  <span>Đăng xuất</span>
                 </Button>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/login"
-                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
+              <div className="main-layout__auth-actions">
+                <Link to="/login" className="main-layout__login-link">
                   Đăng nhập
                 </Link>
-                <Link
-                  to="/register"
-                  className="rounded-lg bg-rose-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-rose-700"
-                >
+                <Link to="/register" className="main-layout__register-link">
                   Đăng ký
                 </Link>
               </div>
             )}
+
+            {/* Nút mở menu trên Mobile */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+              aria-expanded={mobileMenuOpen}
+              className="main-layout__menu-btn"
+            >
+              {mobileMenuOpen ? (
+                <X className="main-layout__menu-icon" />
+              ) : (
+                <Menu className="main-layout__menu-icon" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Ngăn kéo Menu Mobile */}
+        {mobileMenuOpen && (
+          <div className="main-layout__mobile-drawer">
+            <nav aria-label="Điều hướng di động" className="main-layout__mobile-nav">
+              <NavLink to="/" end onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                Trang chủ
+              </NavLink>
+              <NavLink to="/movies" onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                Phim
+              </NavLink>
+              {user && (
+                <>
+                  <NavLink to="/my-tickets" onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                    <Ticket className="main-layout__nav-icon" />
+                    Vé của tôi
+                  </NavLink>
+                  <NavLink to="/profile" onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                    <User className="main-layout__nav-icon" />
+                    Hồ sơ ({user.name})
+                  </NavLink>
+                </>
+              )}
+              {user?.role === 'admin' && (
+                <NavLink to="/admin" onClick={closeMobileMenu} className={mobileNavLinkClass}>
+                  <ShieldCheck className="main-layout__nav-icon" />
+                  Quản trị
+                </NavLink>
+              )}
+            </nav>
+
+            <div className="main-layout__mobile-footer">
+              {user ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="main-layout__logout-full"
+                >
+                  <LogOut className="main-layout__nav-icon" />
+                  Đăng xuất
+                </Button>
+              ) : (
+                <div className="main-layout__mobile-auth-grid">
+                  <Link
+                    to="/login"
+                    onClick={closeMobileMenu}
+                    className="main-layout__mobile-login"
+                  >
+                    Đăng nhập
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={closeMobileMenu}
+                    className="main-layout__mobile-register"
+                  >
+                    Đăng ký
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="main-layout__main">
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <footer className="main-layout__footer">
         © 2026 Mini Cinema — Hệ thống đặt vé xem phim trực tuyến.
       </footer>
     </div>

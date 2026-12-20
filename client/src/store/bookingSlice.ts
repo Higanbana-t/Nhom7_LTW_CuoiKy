@@ -34,6 +34,16 @@ const bookingSlice = createSlice({
   reducers: {
     initBookingSession: (state, action: PayloadAction<BookingSessionPayload>) => {
       const { showtimeId, movieTitle, roomName, startTime } = action.payload;
+
+      if (state.showtimeId === showtimeId) {
+        return {
+          ...state,
+          movieTitle,
+          roomName,
+          startTime,
+        };
+      }
+
       return {
         ...state,
         showtimeId,
@@ -66,6 +76,24 @@ const bookingSlice = createSlice({
         selectedSeats: [...state.selectedSeats, targetSeat],
       };
     },
+    removeConflictSeats: (state, action: PayloadAction<string[]>) => {
+      const bookedCodes = action.payload;
+      if (bookedCodes.length === 0 || state.selectedSeats.length === 0) {
+        return state;
+      }
+
+      const bookedSet = new Set(bookedCodes);
+      const nextSeats = state.selectedSeats.filter((seat) => !bookedSet.has(seat.code));
+
+      if (nextSeats.length === state.selectedSeats.length) {
+        return state;
+      }
+
+      return {
+        ...state,
+        selectedSeats: nextSeats,
+      };
+    },
     applyCoupon: (state, action: PayloadAction<ICoupon | null>) => ({
       ...state,
       coupon: action.payload,
@@ -74,7 +102,12 @@ const bookingSlice = createSlice({
   },
 });
 
-export const { initBookingSession, toggleSeat, applyCoupon, clearBooking } =
-  bookingSlice.actions;
+export const {
+  initBookingSession,
+  toggleSeat,
+  removeConflictSeats,
+  applyCoupon,
+  clearBooking,
+} = bookingSlice.actions;
 
 export default bookingSlice.reducer;

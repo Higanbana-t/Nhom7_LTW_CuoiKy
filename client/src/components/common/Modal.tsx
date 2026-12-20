@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import './Modal.css';
 
 interface ModalProps {
   isOpen: boolean;
@@ -35,27 +36,21 @@ export const Modal = ({ isOpen, onClose, title, children }: ModalProps) => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      className="modal-overlay"
       onClick={onClose}
     >
-      <div
-        className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <h2
-            id="modal-title"
-            className="text-lg font-semibold text-slate-900 dark:text-slate-100"
-          >
+      <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-panel__header">
+          <h2 id="modal-title" className="modal-panel__title">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            className="modal-panel__close"
           >
-            <X className="h-5 w-5" />
+            <X className="modal-panel__close-icon" />
           </button>
         </div>
         <div>{children}</div>
