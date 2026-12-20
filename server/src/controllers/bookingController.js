@@ -1,3 +1,5 @@
+import crypto from 'crypto';
+import mongoose from 'mongoose';
 import Booking from '../models/Booking.js';
 import Showtime from '../models/Showtime.js';
 import Coupon from '../models/Coupon.js';
@@ -9,7 +11,14 @@ export const createBooking = async (req, res, next) => {
     const { showtimeId, seats, couponCode } = req.body;
 
     // 1. Kiểm tra dữ liệu đầu vào
-    if (!showtimeId || !Array.isArray(seats) || seats.length === 0 || seats.length > 8) {
+    if (!showtimeId || !mongoose.isValidObjectId(showtimeId)) {
+      return res.status(400).json({
+        success: false,
+        message: 'ID suất chiếu không hợp lệ',
+      });
+    }
+
+    if (!Array.isArray(seats) || seats.length === 0 || seats.length > 8) {
       return res.status(400).json({
         success: false,
         message: 'Vui lòng chọn từ 1 đến 8 ghế',
@@ -130,8 +139,9 @@ export const createBooking = async (req, res, next) => {
     reservedSeats = seatCodes;
 
     // 7. Tạo vé
+    const randomSuffix = crypto.randomBytes(2).toString('hex').toUpperCase();
     const booking = await Booking.create({
-      bookingCode: `MC${Date.now()}`,
+      bookingCode: `MC${Date.now()}${randomSuffix}`,
       userId: req.user.id,
       showtimeId,
       seats: bookingSeats,
@@ -186,6 +196,13 @@ export const getMyBookings = async (req, res, next) => {
 // Hủy vé
 export const cancelBooking = async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'ID vé không hợp lệ',
+      });
+    }
+
     const booking = await Booking.findOne({
       _id: req.params.id,
       userId: req.user.id,
@@ -227,6 +244,14 @@ export const cancelBooking = async (req, res, next) => {
 
     booking.status = 'cancelled';
     await booking.save();
+
+    await booking.populate({
+      path: 'showtimeId',
+      populate: [
+        { path: 'movieId' },
+        { path: 'roomId' },
+      ],
+    });
 
     return res.status(200).json({
       success: true,

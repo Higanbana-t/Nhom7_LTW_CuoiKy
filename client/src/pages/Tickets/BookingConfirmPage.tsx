@@ -26,19 +26,13 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import type {
   IApiResponse,
   IBooking,
+  ICouponValidationResult,
   IMovie,
   IRoom,
   ISeatSelection,
   IShowtime,
 } from '../../types';
 import './BookingConfirmPage.css';
-
-interface ValidateCouponData {
-  code: string;
-  discountPercent: number;
-  discountAmount: number;
-  totalPrice: number;
-}
 
 interface BookingErrorState {
   type: 'conflict' | 'auth' | 'timeout' | 'general';
@@ -83,7 +77,7 @@ const isPopulatedRoom = (roomId: string | IRoom): roomId is IRoom =>
   typeof roomId === 'object' && roomId !== null && '_id' in roomId;
 
 const isTimeoutError = (error: NormalizedApiError): boolean =>
-  /timeout|exceeded/i.test(error.message);
+  /timeout|exceeded|quá thời gian/i.test(error.message);
 
 const mapCouponErrorMessage = (error: NormalizedApiError): string => {
   if (error.status === 401) {
@@ -170,7 +164,7 @@ export const BookingConfirmPage = () => {
 
   const [showtimeDetail, setShowtimeDetail] = useState<IShowtime | null>(null);
   const [couponInput, setCouponInput] = useState<string>(() => coupon?.code ?? '');
-  const [appliedCoupon, setAppliedCoupon] = useState<ValidateCouponData | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<ICouponValidationResult | null>(null);
   const [isApplyingCoupon, setIsApplyingCoupon] = useState<boolean>(false);
   const [couponError, setCouponError] = useState<string>('');
   const [couponSuccess, setCouponSuccess] = useState<string>('');
@@ -255,7 +249,7 @@ export const BookingConfirmPage = () => {
       setBookingError(null);
 
       try {
-        const response = await axiosClient.post<IApiResponse<ValidateCouponData>>(
+        const response = await axiosClient.post<IApiResponse<ICouponValidationResult>>(
           '/coupons/validate',
           {
             code: normalizedCode,

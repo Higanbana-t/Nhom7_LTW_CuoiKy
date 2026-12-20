@@ -18,6 +18,12 @@ interface AdminBookingsPayload {
   page?: number;
   limit?: number;
   totalPages?: number;
+  pagination?: {
+    page?: number;
+    limit?: number;
+    totalItems?: number;
+    totalPages?: number;
+  };
 }
 
 const formatVnd = (value: number): string =>
@@ -98,8 +104,15 @@ export const ManageBookingsPage = () => {
             : [];
 
         setBookings(list);
-        setTotal(Number(body?.total ?? list.length));
-        setTotalPages(Math.max(1, Number(body?.totalPages ?? 1)));
+        setTotal(
+          Number(body?.pagination?.totalItems ?? body?.total ?? list.length)
+        );
+        setTotalPages(
+          Math.max(
+            1,
+            Number(body?.pagination?.totalPages ?? body?.totalPages ?? 1)
+          )
+        );
       } catch (err: unknown) {
         const apiErr = err as NormalizedApiError;
         setError(apiErr?.message || "Không thể tải danh sách đơn đặt vé.");

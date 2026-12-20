@@ -7,7 +7,10 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import axiosClient, { TOKEN_STORAGE_KEY } from '../api/axiosClient';
+import axiosClient, {
+  AUTH_UNAUTHORIZED_EVENT,
+  TOKEN_STORAGE_KEY,
+} from '../api/axiosClient';
 import type { IApiResponse, IAuthResponseData, IUser } from '../types';
 
 interface LoginPayload {
@@ -27,6 +30,7 @@ interface AuthContextValue {
   loading: boolean;
   login: (payload: LoginPayload) => Promise<IUser>;
   register: (payload: RegisterPayload) => Promise<IUser>;
+  updateUser: (nextUser: IUser) => void;
   logout: () => void;
 }
 
@@ -89,10 +93,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return registeredUser;
   }, []);
 
+  const updateUser = useCallback((nextUser: IUser) => {
+    setUser(nextUser);
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     setToken(null);
     setUser(null);
+  }, []);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setToken(null);
+      setUser(null);
+      setLoading(false);
+    };
+
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
+    return () => {
+      window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
+    };
   }, []);
 
   const value = useMemo<AuthContextValue>(
@@ -102,9 +123,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       loading,
       login,
       register,
+      updateUser,
       logout,
     }),
-    [user, token, loading, login, register, logout]
+    [user, token, loading, login, register, updateUser, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

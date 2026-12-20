@@ -10,6 +10,53 @@ const showtimeSchema = z.object({
   startTime: z.coerce.date(),
 });
 
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+export const getAdminShowtimes = async (req, res, next) => {
+  try {
+    const { movieId, roomId, date } = req.query;
+    const filter = {};
+
+    if (movieId) {
+      if (!mongoose.isValidObjectId(movieId)) {
+        return res.status(400).json({ success: false, message: 'movieId không hợp lệ' });
+      }
+      filter.movieId = movieId;
+    }
+
+    if (roomId) {
+      if (!mongoose.isValidObjectId(roomId)) {
+        return res.status(400).json({ success: false, message: 'roomId không hợp lệ' });
+      }
+      filter.roomId = roomId;
+    }
+
+    if (date) {
+      if (typeof date !== 'string' || !DATE_REGEX.test(date)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Định dạng ngày không hợp lệ (yêu cầu YYYY-MM-DD)',
+        });
+      }
+      const dayStart = new Date(`${date}T00:00:00.000+07:00`);
+      const dayEnd = new Date(`${date}T23:59:59.999+07:00`);
+      if (Number.isNaN(dayStart.getTime())) {
+        return res.status(400).json({ success: false, message: 'Ngày lọc không hợp lệ' });
+      }
+      filter.startTime = { $gte: dayStart, $lte: dayEnd };
+    }
+
+    const showtimes = await Showtime.find(filter)
+      .populate('movieId', 'title duration')
+      .populate('roomId', 'name rows cols vipRows normalPrice vipPrice')
+      .sort({ startTime: 1 });
+
+    return res.status(200).json({ success: true, data: showtimes });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 export const createShowtime = async (req, res, next) => {
   try {
     const parsed = showtimeSchema.safeParse(req.body);
