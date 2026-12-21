@@ -87,6 +87,13 @@ export interface ICoupon {
   updatedAt?: string;
 }
 
+export interface ICouponValidationResult {
+  code: string;
+  discountPercent: number;
+  discountAmount: number;
+  totalPrice: number;
+}
+
 export interface IPaginatedResponse<T> {
   data: T[];
   total: number;

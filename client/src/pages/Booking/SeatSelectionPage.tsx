@@ -14,7 +14,7 @@ import { Badge } from '../../components/common/Badge';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { Spinner } from '../../components/common/Spinner';
-import type { RootState } from '../../store';
+import type { RootState } from '../../store/store';
 import {
   clearBooking,
   initBookingSession,

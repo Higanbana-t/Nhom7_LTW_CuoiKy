@@ -124,3 +124,6 @@
     transform: rotate(360deg);
   }
 }
+.btn--full {
+  width: 100%;
+}

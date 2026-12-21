@@ -29,14 +29,31 @@ export const AdminLayout = () => {
 
   return (
     <div className="admin-layout">
-  
-      {drawerOpen && <button type="button" aria-label="Đóng menu" onClick={() => setDrawerOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 19, border: 0, background: 'rgba(0,0,0,.45)' }} />}
-      <aside className="admin-layout__sidebar" style={drawerOpen ? { position: 'fixed', zIndex: 20, inset: '0 auto 0 0', boxShadow: '0 0 30px #0004' } : undefined}>
+      {drawerOpen && (
+        <button
+          type="button"
+          aria-label="Đóng menu"
+          onClick={() => setDrawerOpen(false)}
+          className="admin-layout__backdrop"
+        />
+      )}
+      <aside
+        className={`admin-layout__sidebar ${
+          drawerOpen ? 'admin-layout__sidebar--open' : ''
+        }`.trim()}
+      >
         <div className="admin-layout__sidebar-header">
           <Link to="/admin" className="admin-layout__brand">
             Mini Cinema Admin
           </Link>
-          <button type="button" aria-label="Đóng menu" onClick={() => setDrawerOpen(false)} style={{ display: 'none', border: 0, background: 'transparent', color: 'inherit' }} className="admin-layout__mobile-close"><X /></button>
+          <button
+            type="button"
+            aria-label="Đóng menu"
+            onClick={() => setDrawerOpen(false)}
+            className="admin-layout__mobile-close"
+          >
+            <X className="admin-layout__nav-icon" />
+          </button>
         </div>
 
         <nav aria-label="Menu quản trị" className="admin-layout__nav">
@@ -76,11 +93,20 @@ export const AdminLayout = () => {
 
       <div className="admin-layout__content">
         <header className="admin-layout__header">
-          <button type="button" aria-label="Mở menu" onClick={() => setDrawerOpen(true)} className="admin-layout__mobile-menu" style={{ display: 'none', border: 0, background: 'transparent', color: 'inherit' }}><Menu /></button>
-          <p className="admin-layout__greeting">
-            Xin chào quản trị viên,{' '}
-            <strong className="admin-layout__user-name">{user?.name}</strong>
-          </p>
+          <div className="admin-layout__header-left">
+            <button
+              type="button"
+              aria-label="Mở menu"
+              onClick={() => setDrawerOpen(true)}
+              className="admin-layout__mobile-menu"
+            >
+              <Menu className="admin-layout__nav-icon" />
+            </button>
+            <p className="admin-layout__greeting">
+              Xin chào quản trị viên,{' '}
+              <strong className="admin-layout__user-name">{user?.name}</strong>
+            </p>
+          </div>
           <div className="admin-layout__header-actions">
             <button
               type="button"

@@ -8,6 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  fullWidth?: boolean;
   children: ReactNode;
 }
 
@@ -15,13 +16,20 @@ export const Button = ({
   variant = 'primary',
   size = 'md',
   isLoading = false,
+  fullWidth = false,
   disabled,
   className = '',
   type = 'button',
   children,
   ...rest
 }: ButtonProps) => {
-  const classes = ['btn', `btn--${variant}`, `btn--${size}`, className]
+  const classes = [
+    'btn',
+    `btn--${variant}`,
+    `btn--${size}`,
+    fullWidth ? 'btn--full' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
 
